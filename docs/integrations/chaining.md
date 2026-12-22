@@ -31,14 +31,18 @@ PROMTECT_UPSTREAM=http://localhost:4000 promtect
 # point your OpenAI-compatible client at http://127.0.0.1:8790
 ```
 
-## Promtect → corporate HTTP proxy → Anthropic
+## Corporate proxies
+
+Promtect ignores `HTTP_PROXY` and `HTTPS_PROXY` on purpose. A stale or hostile
+proxy setting could otherwise receive your request together with its API key. A
+gateway has to be chosen openly, as the upstream:
 
 ```sh
-PROMTECT_UPSTREAM=https://api.anthropic.com HTTPS_PROXY=http://corp-proxy:8080 promtect
+PROMTECT_UPSTREAM=https://ai-gateway.example.com promtect
 ```
 
-`reqwest` honours `HTTPS_PROXY` for the upstream connection, so the masked
-request egresses through your corporate proxy.
+This works for a gateway that accepts the API request itself. A classic forward
+proxy, the kind that only tunnels HTTPS, is not supported.
 
 ## Notes
 

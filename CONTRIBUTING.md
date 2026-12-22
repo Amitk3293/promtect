@@ -46,6 +46,14 @@ All the credential/key/token detectors here are part of the source-available cor
 Adding a new
 known-format detector is the most valuable contribution you can make.
 
+## Branches
+
+Branch from `staging` and open your pull request into `staging`. A release goes
+from `staging` to `main` by pull request, never by a direct push. An urgent fix
+branches from `main`, goes into `main` by pull request, and is then merged back
+into `staging`, so the two don't drift apart. How a release is made is in
+[RELEASING.md](RELEASING.md).
+
 ## Code standards
 
 - No `unwrap()` / `expect()` in non-test request-path code — handle or propagate.

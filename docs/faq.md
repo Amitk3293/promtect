@@ -36,8 +36,9 @@ Check, in order:
 3. **Is the secret a known format?** Promtect masks the known formats in
    [detectors.md](detectors.md). An unknown-format / high-entropy secret with no
    recognizable shape is **not** caught (that's a documented gap — see below).
-4. **Is it a non-text body?** Binary, multipart, compressed, or base64 bodies are
-   forwarded unscanned by design.
+4. **Is it plain text?** A body with non-UTF-8 bytes is forwarded unscanned.
+   Base64 and other encoded values are not decoded, so a secret inside them is
+   not found. A compressed body is refused with HTTP 415 and never forwarded.
 
 Confirm masking happened by watching the dashboard or the audit log:
 
@@ -90,7 +91,8 @@ before anything else sees the body. See [integrations/chaining.md](integrations/
 
 By design: unknown-format / high-entropy secrets with no recognizable shape; the
 model's **response** (restore only re-inserts what Promtect masked on the way
-out); binary / multipart / base64 / compressed bodies; and tools with no base-URL
+out); bodies with non-UTF-8 bytes, and values that are encoded, for example as
+base64 (compressed bodies are refused with HTTP 415); and tools with no base-URL
 override (VS Code Copilot, browser chat — these need a root CA, which Promtect
 deliberately avoids). Full detail in [THREAT-MODEL.md](../THREAT-MODEL.md).
 
