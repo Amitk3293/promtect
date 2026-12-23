@@ -60,7 +60,7 @@ and path traversal are rejected.
 ## 2. Promote reviewed staging and create the tag
 
 After the complete staging suite passes, promote that exact reviewed commit to
-`main`. Confirm the version in `Cargo.toml`, then create one annotated tag at the
+`main` by pull request. Confirm the version in `Cargo.toml`, then create one annotated tag at the
 promoted commit:
 
 ```sh
