@@ -44,7 +44,7 @@ bounded pattern. Both numbers are locked by the Core test suite.
 
 Validate checked-out Core and Site trees together from the workspace root. The
 validator checks that Core documents make no prohibited claim and that Site
-embeds no Stripe purchase URL and no forbidden distribution term:
+embeds no Stripe purchase URL:
 
 ```sh
 docker run --rm -v "$PWD:/workspace:ro" python:3.13-alpine \

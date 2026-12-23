@@ -26,7 +26,7 @@ between requests, and nothing is written to disk except the value-free audit log
 
 | Stage | Module | Entry point | Job |
 |---|---|---|---|
-| Request handler | `src/proxy.rs` | `handle()` (~`proxy.rs:161`) | Buffer body, mint vault, mask, forward, restore |
+| Request handler | `src/proxy.rs` | `handle()` | Buffer body, mint vault, mask, forward, restore |
 | Detect | `src/detect.rs` | `detect(text) -> Vec<Match>` | Run the regex detectors, de-overlap |
 | Vault | `src/vault.rs` | `Vault::sentinel_for` / `secret_for` | Bidirectional secret↔sentinel map, zeroized on drop |
 | Mask | `src/mask.rs` | `mask_text(...) -> String` | Splice each secret out for a sentinel |
@@ -70,7 +70,7 @@ between requests, and nothing is written to disk except the value-free audit log
   equal another sentinel's literal text is never re-expanded (see
   `restore_does_not_cascade` in `src/mask.rs`).
 - **Memory-only, zeroized.** The vault holds secrets in RAM and `zeroize`s every
-  entry on `Drop` (`vault.rs:76`). Nothing is persisted.
+  entry on `Drop`. Nothing is persisted.
 - **Poison-tolerant.** `Vault::lock` recovers a poisoned mutex instead of
   panicking, so one request's failure can't crash later requests.
 - **Round-trip proven.** `restore(mask(x)) == x` is a property test

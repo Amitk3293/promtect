@@ -191,7 +191,7 @@ docker compose up --build
 ANTHROPIC_BASE_URL=http://127.0.0.1:8790 claude
 ```
 
-> **Security:** publish the port to `127.0.0.1:8790:8790`, never `8787:8787`.
+> **Security:** publish the port to `127.0.0.1:8790:8790`, never `8790:8790`.
 > The bundled `docker-compose.yml` does this correctly by default.
 
 ### Prove it works (no network needed)
@@ -230,7 +230,7 @@ masks recognized matches when the client is verified to route through it.
 |---|---|---|
 | `PROMTECT_PORT` | `8790` | Local port to bind (loopback) |
 | `PROMTECT_MODE` | `anthropic` | Upstream preset: `anthropic` / `openai` / `ollama` / `openrouter` |
-| `PROMTECT_UPSTREAM` |, | Explicit upstream URL; overrides mode (chaining) |
+| `PROMTECT_UPSTREAM` | none | Explicit upstream URL; overrides mode (chaining) |
 | `PROMTECT_RESTORE` | `true` | `false` = strict mode: secrets are never re-inserted |
 | `PROMTECT_BLOCK_RISKY` | `false` | `true` = refuse to proxy to a high-risk/unverified upstream (e.g. DeepSeek) |
 | `PROMTECT_AUDIT` | `promtect-audit.jsonl` | Value-free audit log path |
@@ -357,7 +357,7 @@ response, or detected-value field.
 ## Develop
 
 ```sh
-make test     # cargo test, 126 unit + integration + property tests
+make test     # cargo test: unit, integration and property tests
 make lint     # cargo fmt --check + clippy --all-targets -D warnings
 make smoke    # build + run: prove masking + value-free audit
 ```
