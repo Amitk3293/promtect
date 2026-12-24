@@ -5,6 +5,7 @@ A local proxy in Rust. It masks secrets in requests to AI tools and restores the
 - How a request flows: [docs/architecture.md](docs/architecture.md)
 - What it protects and what it doesn't: [THREAT-MODEL.md](THREAT-MODEL.md)
 - Every setting: `promtect --help`, the text is in `src/main.rs`
+- Judgement calls for code and tests: [docs/coding-standards.md](docs/coding-standards.md). Read it before writing code.
 
 ## Commands
 Build and test in Docker, not on the host.
@@ -31,3 +32,8 @@ Build and test in Docker, not on the host.
 ## Git
 - Once per clone: `git config core.hooksPath .githooks`. The hook raises the patch version when code or tests change.
 - Branch from `staging`, pull request into `staging`. Never push to `main`. Details are in [CONTRIBUTING.md](CONTRIBUTING.md), releases in [RELEASING.md](RELEASING.md).
+
+## Agent skills
+- Issue tracker: GitHub Issues. See [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md).
+- Triage labels: the five default names. See [docs/agents/triage-labels.md](docs/agents/triage-labels.md).
+- Domain docs: one context, `GLOSSARY.md` and `docs/adr/` once there is something to write. See [docs/agents/domain.md](docs/agents/domain.md).
