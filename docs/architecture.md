@@ -84,5 +84,6 @@ between requests, and nothing is written to disk except the value-free audit log
 
 One line in the `DETECTORS` vec in `src/detect.rs` (`d(...)` for a token-shaped
 secret, `dg(...)` for a captured group with a placeholder guard), plus a row in
-[detectors.md](detectors.md) and a synthetic test case. See
+[detectors.md](detectors.md), both counts in `PRODUCT-CONTRACT.json` and
+`tests/product_contract.rs`, and a synthetic test case. See
 [CONTRIBUTING.md](../CONTRIBUTING.md).

@@ -22,7 +22,7 @@ Build and test in Docker, not on the host.
 - A missed secret is a leak. When the context is clear, mask too much rather than too little.
 
 ## When you change something
-- **A detector:** follow [CONTRIBUTING.md](CONTRIBUTING.md), but test with `make docker-test` instead of the `cargo` and `make lint` commands there, and add a row to `docs/detectors.md`. A test fails without it.
+- **A detector:** follow [CONTRIBUTING.md](CONTRIBUTING.md), but test with `make docker-test` instead of the `cargo` and `make lint` commands there. Add a row to `docs/detectors.md` and raise both counts in `PRODUCT-CONTRACT.json` and `tests/product_contract.rs`. Tests fail without them.
 - **Test secrets:** always made up. GitHub blocks a push with `sk_live_` and 24 or more characters after it, so keep them shorter.
 - **README, FAQ or licensing FAQ:** `tests/release-readiness/inside.sh` checks exact sentences in them.
 - **Public claims:** only what `PRODUCT-CONTRACT.json` approves. Say "source-available", never "open source". Nothing commercial goes in this repository.

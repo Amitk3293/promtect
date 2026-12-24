@@ -159,48 +159,9 @@ the tap. Run `brew audit --strict`, `brew install --build-from-source`,
 Docker environment before merging the formula. Finally repeat
 `brew install Amitk3293/tap/promtect` anonymously from a clean environment.
 
-## Optional container publication
+## Container image
 
-The GHCR image is not part of the Homebrew release and is never triggered by a
-tag. Dispatch `.github/workflows/docker-publish.yml` separately **from the
-`main` workflow ref** with the same tag and `publish container vX.Y.Z`. Dispatch
-it only when container distribution is intentionally in scope; the typed
-confirmation is the whole gate. The job checks out the exact validated commit and
-rejects a changed remote tag.
-
-The build first pushes content by digest without a customer-facing tag. Only
-after the build completes does the serialized job re-read grouped GHCR version
-records, refuse an existing exact tag at another digest, and prove the current `X.Y` tag belongs
-to the highest paired `X.Y.Z`/`vX.Y.Z` digest. The exact resolved digest must
-return the expected version and pass `selftest` before any tag write. The job
-then promotes that reviewed digest to the two exact tags and rolling minor tag. A bounded postcondition
-requires both the package API and direct registry reads for all three tags to
-resolve to the pushed digest. Missing or deleted provenance fails closed rather
-than guessing from flattened tag history.
-
-Before the first customer-facing tag write, the publish job stores the chosen
-digest, tag, and exact source SHA in an immutable 90-day workflow artifact. A
-retry selects the oldest unexpired record bound to that `main` source and reuses
-its digest even when a fresh rebuild has another digest. An absent alias is
-created, a same-digest alias is idempotently recreated, and any other digest
-fails closed. A missing, expired, malformed, wrong-branch, or wrong-source record
-cannot authorize recovery. This makes a partial multi-tag write recoverable
-without permitting immutable version replacement.
-
-GHCR does not provide a permanent immutable-tag guarantee. These controls
-enforce non-replacement for this serialized workflow and detect publication
-drift at completion; a separate actor with package write access could still move
-or delete a tag later. Limit package writers, monitor tag-to-digest mappings,
-and treat signed attestations/digest pins as the durable identity. If a recovery
-record has expired while an orphan alias remains, stop and use a separately
-reviewed package-administration cleanup; a new patch must not bypass the orphan
-provenance check.
-
-The conventional container `latest` tag is deprecated and is never published or
-advanced. Consumers must pin `X.Y.Z`, `vX.Y.Z`, or deliberately track `X.Y`.
-Publication fails while a legacy `latest` tag exists, so the current stale tag
-must be removed through a separately reviewed repository-administration action
-before the first run of this workflow.
+Not part of a release, last built for v0.1.23. `.github/workflows/docker-publish.yml` does its own checks. Start it only when a container is wanted again.
 
 ## Versioning
 
