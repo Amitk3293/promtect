@@ -45,23 +45,6 @@ the deterministic default suite remains credential-free and internal-only.
 | Ollama | `0.31.2` | `ollama --version` | [release](https://github.com/ollama/ollama/releases/tag/v0.31.2) |
 | Aider | `0.86.2` | `aider --version` | [PyPI](https://pypi.org/project/aider-chat/0.86.2/) |
 
-The harness pins every base-image index digest, commits npm integrity metadata
-and the complete Python dependency resolution, and verifies each Ollama Linux
-archive against the architecture-specific SHA-256 published with v0.31.2 before
-extracting its standalone CLI binary. The Python lock permits only the exact
-CPython 3.11 wheels selected on Debian Bookworm for `linux/amd64` and
-`linux/arm64`; installation forces pip hash checking and rejects source
-distributions. Apt packages still resolve from the Debian repository at build
-time, so the build is not claimed to be byte-for-byte deterministic. Claude's
-npm installer remains version-pinned even though current documentation
-recommends the native installer.
-
-CI runs the complete harness natively on both supported Linux architectures:
-`ubuntu-24.04` for `linux/amd64` and `ubuntu-24.04-arm` for `linux/arm64`.
-Each matrix job verifies the host architecture before Docker builds the CLI
-image, so architecture-specific Python wheels and Ollama archive hashes cannot
-borrow a green result from the other platform.
-
 ### Regenerating the Python lock
 
 Run these commands from the repository root. They resolve the direct pin in
@@ -127,8 +110,8 @@ it must never enter the harness without a visible lock diff and new hashes.
 | Read timeout | Client sees an interrupted response and only the prefix emitted before the sentinel opened. |
 | Upstream interruption | Same observable result as timeout. |
 
-The timeout/interruption result is a known runtime gap tracked by
-[#86](https://github.com/Amitk3293/promtect/issues/86): although the stream
+The timeout/interruption result is a known limit
+([#86](https://github.com/Amitk3293/promtect/issues/86) is closed): although the stream
 adapter yields retained partial-sentinel bytes before its error, the real
 Axum/Hyper boundary drops that final chunk when aborting the downstream stream.
 The harness labels this `OBSERVED`; it does not call it successful restoration.
@@ -161,12 +144,3 @@ The A/B control documents the automatic `guard` gap fixed by
   exit; the ephemeral Promtect listener must also be immediately reusable.
   Guard rejects user config, feature, remote, and cloud overrides before launch,
   and a failed stored-auth probe must fail before binding or provider traffic.
-
-The harness also adversarially sets a stale `AIDER_OPENAI_API_BASE` while
-providing the two variables current `guard aider` injects. Aider 0.86.2's
-`openai/` path still reaches Promtect via `OPENAI_BASE_URL`; the suspected bypass
-was not reproduced. That remains a negative regression because legacy LiteLLM
-paths may use the other variable.
-
-The direct controls prove provider behavior; the separate guard canary proves
-the shipped one-command wiring.
