@@ -1,5 +1,7 @@
 /target
-.claude/
+.claude/*
+!.claude/rules/
+!.claude/rules/**
 *.jsonl
 tests/provider-harness/.requirements-wheels/
 __pycache__/

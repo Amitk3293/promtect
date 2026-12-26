@@ -1,0 +1,8 @@
+scripts:
+  archive: |
+    echo "Archiving $ORCA_WORKSPACE_NAME" || true
+
+defaultTabs:
+  - title: Agent
+  - title: Shell
+    command: git status --short
