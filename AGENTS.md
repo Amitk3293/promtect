@@ -34,6 +34,7 @@ Build and test in Docker, not on the host.
 - Branch from `staging`, pull request into `staging`. Never push to `main`. Details are in [CONTRIBUTING.md](CONTRIBUTING.md), releases in [RELEASING.md](RELEASING.md).
 
 ## Agent skills
+- Factory roles & HITL: build slices with `ticket-builder` (`~/amit/home/roles/builder.md`), review with `/cold-review` (plus `antigravity` Neon `cold-qa-reviewer` with `orca browser` on risky/visual changes), and flag ready PRs via `orca worktree set --worktree active --workspace-status in-review --unread --comment '<1-line status>' --json`.
 - Issue tracker: GitHub Issues. See [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md).
 - Triage labels: the five default names. See [docs/agents/triage-labels.md](docs/agents/triage-labels.md).
 - Domain docs: one context, `GLOSSARY.md` and `docs/adr/` once there is something to write. See [docs/agents/domain.md](docs/agents/domain.md).
